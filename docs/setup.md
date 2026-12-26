@@ -19,3 +19,13 @@ PX4-Autopilot is cloned in the home folder, outside this repository:
     bash ./PX4-Autopilot/Tools/setup/ubuntu.sh
 
 Then restart WSL (`wsl --shutdown` from PowerShell).
+
+## Running the simulator
+Start PX4 SITL with Gazebo and the x500 quadcopter:
+
+    ./scripts/start_sim.sh
+
+## QGroundControl
+QGroundControl is installed on Windows (not inside WSL). With
+`networkingMode=mirrored` it connects to PX4 SITL automatically on UDP 14550.
+Code-based control (MAVSDK) uses UDP 14540.
