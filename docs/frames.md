@@ -22,3 +22,10 @@ PX4 requires a setpoint to be sent before offboard mode starts.
 distance between the target and the current NED position. A leg counts as
 finished when the drone is within 0.5 m of the target (or after a 30 s timeout).
 Yaw is set per leg (0 = North, 90 = East, 180 = South, 270 = West).
+
+## Telemetry logging
+`src/04_log_flight.py` flies the square while logging position, velocity,
+attitude and battery to `results/flight_<timestamp>.csv` at 5 Hz. The simulated
+battery reports no data, so those columns stay empty in SITL.
+`scripts/plot_flight.py` turns a log into a 4-panel plot (path, altitude,
+attitude, yaw).
